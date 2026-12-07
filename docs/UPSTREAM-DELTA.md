@@ -2,8 +2,8 @@
 
 **范围**：只读代码、查资料、写结论。未修改 `src/ios/**`，未 commit，未 push，未 `npm install`。
 **数据采集时间**：2026-12-08 00:43 → 01:15 +08:00
-**仓库**：`D:\AI\OpenMinis-iOS-dev`（`OpenMinis-iOS26` = `main` = `33639ca`；`OpenMinis-iOS15` = `ios15` = `cd2519b`；两者最后提交均为 2026-10-28T18:48:27+08:00）
-**行数口径**：本文所有「N 行」= **含空行的物理行**（`.Split('\n').Count`），与 `verify/UPSTREAM-1.15-REVIEW.md` 一致；标注 `Measure -Line` 的地方为**非空行**口径，两者差 5–6%。
+**仓库**：`D:\AI\OpenMinis-iOS-dev`（`OpenMinis-iOS26` = `main` = `0905f00`（含本轮文档提交；代码内容仍等同 `33639ca`，`git diff --name-only 33639ca 0905f00 -- src/ios` = 0）；`OpenMinis-iOS15` = `ios15` = `cd2519b`；两者最后提交均为 2026-10-28T18:48:27+08:00）
+**行数口径**：文中「行」有**两套**，凡是数字可能被拿来对比的地方都标注了口径 —— **物理行**（`(Get-Content x).Count`，含空行）与**非空行**（`Where-Object { $_.Trim() -ne '' }`）。26 线 `src/ios` 两者分别是 **338,994** 与 **311,454**（差 8.1%）。**跨项目比较（本文件 §4）统一用非空行**，因为 dsh-swift 的空行密度与 mini-dsh 不同，用物理行会夸大差距。
 
 ---
 
@@ -439,9 +439,9 @@ $ # 在旧 HEAD 4152aa3 上的交集中：74 个 src/ios + 4 个非 src/ios = 78
 | 位置 | `D:\AI\OpenMinis-iOS-dev\{OpenMinis-iOS26,OpenMinis-iOS15}` | `D:\AI\dsh-swift`（仓库 `czy20010112/dsh-swift`） |
 | HEAD / 日期 | `33639ca` / `cd2519b`，2026-10-28 | `2c84910`，**2026-11-02** |
 | 出身 | OpenMinis 成熟 UI + DSH 内核移植成 Swift | **从零写的原生 DSH iOS 客户端** |
-| 代码量 | **694 个 Swift 文件 / 311,454 行** | **5,897 行**（Sources 2,976 / App 484 / Tests 2,437） |
+| 代码量 | **694 个 Swift 文件 / 311,454 行（非空行；物理行 338,994）** | **5,897 行（非空行；物理行 6,685）= Sources 2,976 / App 484 / Tests 2,437** |
 | 分层 | 单体 iOS app（`src/ios/**` 平铺） | SwiftPM 三层：`DshProtocol` / `DshSession` / `DshPresenter` + `App/`（不在包内） |
-| 测试 | 有 `MinisTests`（193 文件），但**测的是 app** | **241 个测试全绿**（27 / 50 / 164），`swift test` 本机 2 秒 |
+| 测试 | `MinisTests` **193 个文件，其中只有 48 个是真 XCTestCase**（其余 144 个是顶层脚本 + 1 个支撑文件）；测的是 app | **241 个测试用例全绿**（27 / 50 / 164），分布在 **15 个文件**里，`swift test` 本机 2 秒 |
 | 远程模式 | **能连真 host**（`/mobile/v1`，本机 0.2.2-rc.5 上活着） | **连不上，是离线回放** |
 | 呈现层 | 110 个文件 / **82,997 行**（Views + MessageList + Markdown） | `App/Sources/NodeViews.swift` 335 行 + `TranscriptScreen.swift` 70 行 |
 | 分布 | 两棵树，`src/ios/DSH/**` 必须逐字节一致 | 单仓库，无这条约束 |
